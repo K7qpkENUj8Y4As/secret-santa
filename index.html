@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#210b10">
+  <meta name="description" content="Bốc thăm Secret Santa cùng gia đình và khám phá người bạn sẽ tặng quà.">
+  <title>Who Will You Gift? · Secret Santa</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="santa-pages">
+    <section class="scene" id="scene" aria-labelledby="hero-title">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span> Secret Santa</div>
+        <span class="season-label" lang="en">Chistmas 2026 <span class="brand-mark" aria-hidden="true">✳</span></span>
+      </header>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="globe-picture">
+          <div class="globe-photo">
+            <img class="globe-background" src="./assets/snow-globe.jpg" alt="" width="1536" height="1024" fetchpriority="high">
+            <div class="globe-santa">
+              <img class="santa-body" src="./assets/santa-body.png" alt="">
+              <img class="santa-hand" src="./assets/santa-hand.png" alt="">
+            </div>
+          </div>
+        </div>
+        <div class="art-shade"></div>
+        <div class="globe-effects" id="globe-effects"></div>
+      </div>
+      <div class="mobile-globe-halo" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <section class="intro" aria-labelledby="hero-title">
+          <h1 id="hero-title" lang="en"><span>WHO WILL</span><span>YOU GIFT?</span></h1>
+          <p>Chọn tên bạn để khám phá người sẽ nhận món quà Giáng sinh của mình.</p>
+        </section>
+
+        <section class="draw-area" aria-label="Bốc thăm Secret Santa">
+          <form class="draw-form" id="draw-form">
+            <label class="participant-label" for="participant" id="participant-label">Bạn là ai?</label>
+            <div class="form-controls">
+              <div class="select-wrap">
+                <button type="button" class="participant-trigger" id="participant" role="combobox"
+                  aria-labelledby="participant-label participant-value" aria-controls="participant-list"
+                  aria-expanded="false" aria-required="true">
+                  <span id="participant-value">Chọn tên</span>
+                </button>
+                <ul class="participant-list" id="participant-list" role="listbox"
+                  aria-labelledby="participant-label" hidden></ul>
+              </div>
+              <button type="submit" class="primary" id="draw-button">
+                <span class="gift-icon" aria-hidden="true"></span>
+                <span>Bốc thăm</span>
+              </button>
+            </div>
+            <p class="participant-error" id="participant-error" role="alert" hidden>Hãy chọn tên của bạn để bốc thăm.</p>
+          </form>
+
+          <noscript><p>Bật JavaScript để bốc thăm.</p></noscript>
+        </section>
+      </div>
+    </section>
+    <section class="next-page" id="trang-2" aria-labelledby="wishlist-title">
+      <div class="wishlist-decor" aria-hidden="true">
+        <img class="wishlist-ornaments-left" src="./assets/wishlist-ornaments-left.webp" alt=""
+          width="574" height="1003" loading="lazy" decoding="async">
+        <img class="wishlist-ornaments-right" src="./assets/wishlist-ornaments-right.webp" alt=""
+          width="740" height="779" loading="lazy" decoding="async">
+      </div>
+      <div class="wishlist-hanging-lights" id="wishlist-hanging-lights" aria-hidden="true"></div>
+      <div class="wishlist-board">
+        <div class="wishlist-header">
+          <div class="wishlist-flourish" aria-hidden="true"><span>✦</span></div>
+          <h2 id="wishlist-title">Wishlist</h2>
+          <div class="wishlist-picker">
+            <label class="participant-label" for="wishlist-person" id="wishlist-person-label">Thành viên</label>
+            <div class="select-wrap">
+              <button type="button" class="participant-trigger" id="wishlist-person" role="combobox"
+                aria-labelledby="wishlist-person-label wishlist-person-value" aria-controls="wishlist-people"
+                aria-expanded="false">
+                <span id="wishlist-person-value">Chọn tên</span>
+              </button>
+              <ul class="participant-list" id="wishlist-people" role="listbox"
+                aria-labelledby="wishlist-person-label" hidden></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="wishlist-table-wrap">
+          <div class="wishlist-lights" id="wishlist-lights" aria-hidden="true">
+            <canvas class="wishlist-wire"></canvas>
+            <div class="wishlist-bulbs"></div>
+          </div>
+          <div class="wishlist-table-frame">
+            <table class="wishlist-table" aria-labelledby="wishlist-title">
+              <thead>
+                <tr>
+                  <th scope="col">STT</th>
+                  <th scope="col">Tên quà mong muốn</th>
+                  <th scope="col">Link sản phẩm</th>
+                </tr>
+              </thead>
+              <tbody id="wishlist-rows"></tbody>
+            </table>
+          </div>
+        </div>
+        <p class="visually-hidden" id="wishlist-status" role="status"></p>
+      </div>
+    </section>
+    <div class="snow" id="snow" aria-hidden="true"></div>
+  </main>
+
+  <dialog class="result" id="result" aria-labelledby="result-title">
+    <div class="reveal-shell">
+      <h2 class="visually-hidden" id="result-title" tabindex="-1" autofocus>Kết quả bốc thăm Secret Santa</h2>
+      <p class="visually-hidden" id="draw-status" role="status"></p>
+      <div class="gift-stage">
+        <div class="gift-card" id="gift-card" aria-hidden="true">
+          <span class="gift-card-star" aria-hidden="true">✦</span>
+          <p class="result-caption" id="result-caption">Bạn sẽ tặng quà cho</p>
+          <h3 id="recipient" tabindex="-1" aria-describedby="result-caption"></h3>
+        </div>
+        <div class="gift-package" id="gift-package" aria-hidden="true">
+          <img class="gift-open" src="./assets/gift-open.png" alt="">
+          <img class="gift-lid" src="./assets/gift-lid.png" alt="">
+          <img class="gift-closed" src="./assets/gift-closed.png" alt="">
+          <div class="gift-sparkles" id="gift-sparkles"></div>
+        </div>
+      </div>
+      <div class="reveal-actions">
+        <button type="button" class="result-close" id="reset-draw" hidden>Ẩn kết quả</button>
+      </div>
+    </div>
+  </dialog>
+
+  <audio id="background-music" src="./assets/background.mp3" loop preload="none" hidden></audio>
+</body>
+</html>
